@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Avimart</title>
+<meta name="claude:search" content="Avimart is a Blinkit-style local delivery marketplace for restaurants, grocery and stationery stores in Hubballi-Dharwad. Browse and search stores, sort products, scan barcodes, check out a cart with discount codes, track orders and view a delivery zone map with shortest and traffic-free routes. It is a data structures demo using BSTs, hash tables, graphs and sorting.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--sf:#fff;--ink:#1f1f1f;--mu:#6b6b6b;--tl:#0c831f;--yl:#f8cb46;--rd:#e23744;--ln:#e6e6e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--sf:#1e1e1e;--ink:#f2f2f2;--mu:#a0a0a0;--tl:#2fb344;--yl:#f8cb46;--rd:#ff6b76;--ln:#333}}
+:root[data-theme="dark"]{--bg:#121212;--sf:#1e1e1e;--ink:#f2f2f2;--mu:#a0a0a0;--tl:#2fb344;--yl:#f8cb46;--rd:#ff6b76;--ln:#333}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Figtree,system-ui,sans-serif;font-weight:800;margin:0;line-height:1.15}
+header{background:var(--yl);color:#1f1f1f;padding:12px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:34px;letter-spacing:-1.5px}header h1 span{color:#0c831f}header small{display:block;font-size:13px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;color:inherit}
+nav button{background:transparent;border:0;color:#1f1f1f;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer}
+nav button.on{background:#fff;color:#0c831f}header select{background:#fff;color:#1f1f1f;border-color:#fff;font-weight:600}.promo{background:#e9f7ec;border:1px solid #b9e2c1;color:#0c6b1a;border-radius:12px;padding:16px 20px;margin-bottom:14px}.promo h2{font-size:26px}.promo p{margin:4px 0 0}#q{border-radius:10px;padding:11px 14px;font-size:16px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.tile{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:14px;padding:12px 4px;cursor:pointer;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}.tile span{font-size:30px}.tile.on{background:#fff8dc;color:#1f1f1f;border-color:var(--yl);box-shadow:inset 0 0 0 2px var(--yl)}.eta{display:inline-block;background:#fff8dc;color:#1f1f1f;font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px;margin-bottom:6px}.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 28px));display:flex;justify-content:space-between;align-items:center;background:#0c831f;color:#fff;border:0;border-radius:12px;padding:14px 18px;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer;z-index:8}
+main{max-width:1000px;margin:0 auto;padding:18px 18px 100px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input,select{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 11px;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--yl);outline-offset:1px}
+.btn{background:var(--tl);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;font-weight:800}
+.btn.alt{background:#f7fff9;color:#0c831f;border:1px solid #0c831f}.btn:disabled{opacity:.4;cursor:default}
+.chip{border:1.5px solid var(--ln);background:var(--sf);border-radius:20px;padding:4px 14px;cursor:pointer}.chip.on{background:var(--yl);color:#1f1f1f;border-color:var(--yl);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);padding:14px;border-radius:14px}
+.card h3{font-size:18px}.mu{color:var(--mu);font-size:13px}
+.ds{display:inline-block;background:#e9f7ec;color:#0c6b1a;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;vertical-align:middle}
+.sec{margin:22px 0 10px;display:flex;gap:10px;align-items:center}.sec h2{font-size:22px}
+table{width:100%;border-collapse:collapse;background:var(--sf)}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln)}
+.tablewrap{overflow-x:auto}.good{color:var(--tl);font-weight:600}.bad{color:var(--rd);font-weight:600}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:4px;z-index:9}
+svg{width:100%;height:auto;background:var(--sf);border:1.5px solid var(--ln)}
+svg text{fill:var(--ink);font:600 12px Figtree,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><h1>avi<span>mart</span></h1><small>Delivery in minutes across Hubballi-Dharwad</small></div>
+<div class="row" style="margin:0"><label>Deliver to <select id="zone" onchange="S.zone=this.value;R()"></select></label><nav id="nav"></nav></div></header>
+<main id="m"></main><div id="cb"></div><div id="t" class="toast" hidden></div>
+<script>
+/* ---------- data structures ---------- */
+class BST{constructor(k){this.root=null;this.key=k}
+insert(v){const key=this.key(v),n={v,key,l:null,r:null};if(!this.root){this.root=n;return}let c=this.root;for(;;){if(key<c.key){if(!c.l){c.l=n;return}c=c.l}else{if(!c.r){c.r=n;return}c=c.r}}}
+inorder(){const o=[];(function f(n){if(!n)return;f(n.l);o.push(n.v);f(n.r)})(this.root);return o}
+prefix(p){const o=[];(function f(n){if(!n)return;const k=n.key.slice(0,p.length);if(p<=k)f(n.l);if(n.key.startsWith(p))o.push(n.v);if(p>=k)f(n.r)})(this.root);return o}}
+class HT{constructor(c=8){this.b=Array.from({length:c},()=>[]);this.n=0}
+h(k){let x=5381;for(const ch of String(k))x=((x*33)^ch.charCodeAt(0))>>>0;return x%this.b.length}
+set(k,v){const b=this.b[this.h(k)],e=b.find(p=>p[0]==k);if(e)e[1]=v;else{b.push([k,v]);this.n++;if(this.n>this.b.length*2)this.grow()}}
+get(k){const e=this.b[this.h(k)].find(p=>p[0]==k);return e?e[1]:undefined}
+del(k){const b=this.b[this.h(k)],i=b.findIndex(p=>p[0]==k);if(i>=0){b.splice(i,1);this.n--}}
+all(){return this.b.flat()}
+grow(){const o=this.all();this.b=Array.from({length:this.b.length*2},()=>[]);this.n=0;o.forEach(([k,v])=>this.set(k,v))}}
+const msort=(a,f)=>a.length<2?a:(m=>{const l=msort(a.slice(0,m),f),r=msort(a.slice(m),f),o=[];let i=0,j=0;while(i<l.length&&j<r.length)o.push(f(l[i],r[j])<=0?l[i++]:r[j++]);return o.concat(l.slice(i),r.slice(j))})(a.length>>1);
+const pwHash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16)};
+
+/* ---------- seed data ---------- */
+const Z={V:{n:"Vidyanagar",x:90,y:70},K:{n:"Keshwapur",x:250,y:50},O:{n:"Old Hubballi",x:430,y:80},D:{n:"Deshpande Nagar",x:140,y:190},G:{n:"Gokul Road",x:310,y:200},N:{n:"Navanagar",x:500,y:230},U:{n:"Unkal",x:60,y:310},W:{n:"Dharwad",x:340,y:320}};
+const E=[["V","K",3],["V","D",2.5],["K","O",4],["K","D",2],["D","G",3],["G","O",5],["G","N",5],["V","U",4],["U","W",12],["N","W",13],["G","W",9]];
+const jam=new Set(["K-V"]);const ek=(a,b)=>[a,b].sort().join("-");
+const stores=[
+{id:1,n:"Kamat Thali House",c:"restaurant",z:"V",r:4.6,rv:[{u:"Asha",r:5,t:"Thali is filling and hot on arrival."},{u:"Ravi",r:4,t:"A little slow on Sundays."}]},
+{id:2,n:"Dharwad Peda Corner",c:"restaurant",z:"W",r:4.8,rv:[{u:"Meera",r:5,t:"The pedas are fresh."}]},
+{id:3,n:"Navanagar Biryani Point",c:"restaurant",z:"N",r:4.1,rv:[{u:"Imran",r:4,t:"Good portions."}]},
+{id:4,n:"Fresh Basket Grocers",c:"grocery",z:"K",r:4.4,rv:[{u:"Sneha",r:4,t:"Vegetables were fresh."}]},
+{id:5,n:"Gokul Road Kirana",c:"grocery",z:"G",r:4.2,rv:[{u:"Kiran",r:4,t:"Reliable for staples."},{u:"Lata",r:5,t:"Quick packing."}]},
+{id:6,n:"Old Hubballi Mandi",c:"grocery",z:"O",r:3.9,rv:[{u:"Joy",r:4,t:"Cheap, but variable quality."}]},
+{id:7,n:"Vidya Stationers",c:"stationery",z:"V",r:4.7,rv:[{u:"Nikhil",r:5,t:"Every notebook I needed."}]},
+{id:8,n:"Pen & Paper Unkal",c:"stationery",z:"U",r:4.0,rv:[{u:"Divya",r:4,t:"Good art supplies."}]}];
+const P=[[1,"Veg Thali",120,4,40],[1,"Masala Dosa",70,5,60],[2,"Dharwad Peda 250g",150,5,25],[2,"Kunda 250g",160,4,12],[3,"Chicken Biryani",210,4,30],[4,"Tomato 1kg",40,3,80],[4,"Basmati Rice 5kg",520,4,18],[5,"Toor Dal 1kg",150,4,35],[5,"Sunflower Oil 1L",135,3,0],[6,"Onion 2kg",64,3,50],[7,"A4 Notebook (pack of 5)",260,4,45],[7,"Gel Pen (pack of 10)",90,5,100],[8,"Sketch Pens 24 colours",220,4,15],[8,"Geometry Box",110,3,22]].map((p,i)=>({bc:"8900"+String(1000+i),sid:p[0],n:p[1],price:p[2],q:p[3],qty:p[4]}));
+const stock=new HT(),discounts=new HT(),orders=new HT(),users=new HT(),customers=new HT();
+P.forEach(p=>stock.set(p.bc,p));
+discounts.set("WELCOME10",10);discounts.set("HUBLI20",20);
+users.set("9999900000",{name:"Demo",pw:pwHash("demo123")});customers.set("9999900000",{name:"Demo",zone:"V",orders:1});
+orders.set("AV-1001",{id:"AV-1001",ph:"9999900000",lines:[["Veg Thali",1,120]],total:140,st:3,t:"earlier"});
+const STEPS=["Placed","Packed","On the way","Delivered"];
+const S={view:"shop",cat:"all",q:"",sort:"name",zone:"V",cart:new HT(),user:null,open:null,disc:null,from:"V",to:"O",track:""};
+const sById=id=>stores.find(s=>s.id==id);
+let idx;const buildIdx=()=>{idx=new BST(x=>x.w);const add=(w,o)=>w.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).forEach(x=>idx.insert({w:x,o}));stores.forEach(s=>{add(s.n+" "+s.c,{t:"s",id:s.id})});P.forEach(p=>add(p.n+" "+sById(p.sid).n+" "+sById(p.sid).c,{t:"p",id:p.bc}))};buildIdx();
+
+/* ---------- graph ---------- */
+function dijk(src,avoid){const d={},p={},done=new Set();Object.keys(Z).forEach(k=>d[k]=Infinity);d[src]=0;
+while(1){let u=null;for(const k in d)if(!done.has(k)&&(u===null||d[k]<d[u]))u=k;if(u===null||d[u]===Infinity)break;done.add(u);
+E.forEach(([a,b,w])=>{if(a!=u&&b!=u)return;const v=a==u?b:a;if(avoid&&jam.has(ek(a,b)))return;if(d[u]+w<d[v]){d[v]=d[u]+w;p[v]=u}})}return{d,p}}
+const path=(p,s,t)=>{const r=[t];while(r[0]!=s&&p[r[0]])r.unshift(p[r[0]]);return r[0]==s?r:null};
+const fee=km=>km===Infinity?null:Math.round(20+6*km);
+const feeFor=sid=>fee(dijk(S.zone,true).d[sById(sid).z]);
+const eta=sid=>{const d=dijk(S.zone,true).d[sById(sid).z];return d===Infinity?null:Math.round(10+3*d)};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=m=>{const t=$("#t");t.textContent=m;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,2200)};
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+const tag=s=>`<span class="ds">${s}</span>`;
+function add(bc,n=1){const p=stock.get(bc);const c=S.cart.get(bc)||0;if(c+n>p.qty)return toast("Only "+p.qty+" in stock");if(c+n<=0)S.cart.del(bc);else S.cart.set(bc,c+n);R()}
+function cartLines(){const t=new BST(l=>l.p.price);S.cart.all().forEach(([bc,q])=>t.insert({p:stock.get(bc),q}));return t.inorder()}
+function totals(){const L=cartLines(),sub=L.reduce((a,l)=>a+l.p.price*l.q,0),sids=[...new Set(L.map(l=>l.p.sid))],f=sids.reduce((a,s)=>a+(feeFor(s)||0),0),d=S.disc?Math.round(sub*S.disc.pct/100):0;return{L,sub,f,d,tot:sub-d+f}}
+
+/* ---------- views ---------- */
+const V={};
+V.shop=()=>{let ss=msort(stores.slice(),(a,b)=>b.r-a.r),ps=P.map(p=>stock.get(p.bc));
+if(S.cat!="all"){ss=ss.filter(s=>s.c==S.cat);ps=ps.filter(p=>sById(p.sid).c==S.cat)}
+if(S.q){const ws=S.q.toLowerCase().split(/\s+/).filter(Boolean);const hit=ws.map(w=>new Set(idx.prefix(w).map(x=>x.o.t+x.o.id)));const ok=(t,id)=>hit.every(h=>h.has(t+id));ss=ss.filter(s=>ok("s",s.id));ps=ps.filter(p=>ok("p",p.bc))}
+const pt=new BST(p=>p.n.toLowerCase());ps.forEach(p=>pt.insert(p));let list=pt.inorder();
+const sorters={name:null,price:(a,b)=>a.price-b.price,quality:(a,b)=>b.q-a.q,quantity:(a,b)=>b.qty-a.qty};if(sorters[S.sort])list=msort(list,sorters[S.sort]);
+const best=new BST(s=>-s.r);ss.forEach(s=>best.insert(s));
+return`<div class="promo"><h2>Restaurants, grocery and stationery at your door</h2><p>Use code <b>WELCOME10</b> for 10% off your first order.</p></div><div class="row"><input id="q" placeholder="Search stores, dishes, notebooks" value="${e(S.q)}" oninput="S.q=this.value;R(1)" style="flex:1;min-width:200px"></div><div class="tiles">${[["all","🛍️","All"],["restaurant","🍛","Restaurants"],["grocery","🥬","Grocery"],["stationery","✏️","Stationery"]].map(([c,i,l])=>`<button class="tile ${S.cat==c?"on":""}" onclick="S.cat='${c}';R()"><span>${i}</span>${l}</button>`).join("")}</div>
+<div class="sec"><h2>Best stores</h2>${tag("BST by rating")}${tag("Search: BST prefix")}</div>
+<div class="grid">${best.inorder().map(s=>`<div class="card"><span class="eta">⚡ ${eta(s.id)!=null?eta(s.id)+" min":"Unreachable"}</span><h3>${e(s.n)}</h3><div class="mu">${s.c} · ${Z[s.z].n}</div><div>${stars(s.r)} ${s.r}</div><div class="mu">Delivery to ${Z[S.zone].n}: ${feeFor(s.id)!=null?"₹"+feeFor(s.id):"unreachable"}</div><button class="btn alt" style="margin-top:8px" onclick="S.open=S.open==${s.id}?null:${s.id};R()">${S.open==s.id?"Hide":"Read"} reviews (${s.rv.length})</button></div>`).join("")||'<p class="mu">No stores match. Try a shorter word or another category.</p>'}</div>
+${S.open?(()=>{const s=sById(S.open),t=new BST(r=>-r.r);s.rv.forEach(r=>t.insert(r));return`<div class="card" style="margin-top:12px"><h3>Reviews for ${e(s.n)} ${tag("BST by rating")}</h3>${t.inorder().map(r=>`<p><b>${e(r.u)}</b> ${stars(r.r)}<br>${e(r.t)}</p>`).join("")}<div class="row"><select id="rr">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join("")}</select><input id="rt" placeholder="Write a review" style="flex:1"><button class="btn" onclick="addRev(${s.id})">Post review</button></div></div>`})():""}
+<div class="sec"><h2>Products</h2>${tag("BST by name")}${tag("Merge sort")}<select onchange="S.sort=this.value;R()">${Object.keys(sorters).map(k=>`<option ${S.sort==k?"selected":""} value="${k}">Sort by ${k}</option>`).join("")}</select></div>
+<div class="grid">${list.map(p=>`<div class="card"><h3>${e(p.n)}</h3><div class="mu">${e(sById(p.sid).n)}${eta(p.sid)!=null?" · ⚡ "+eta(p.sid)+" min":""}</div><div style="margin:6px 0"><b>₹${p.price}</b> · Quality ${stars(p.q)}</div><div class="${p.qty?"good":"bad"}">${p.qty?"In stock: "+p.qty:"Out of stock"} ${tag("hash lookup")}</div><button class="btn" style="margin-top:8px" ${p.qty?"":"disabled"} onclick="add('${p.bc}')">Add to cart</button></div>`).join("")||'<p class="mu">No products match.</p>'}</div>`};
+V.cart=()=>{const T=totals();if(!T.L.length)return`<p>Your cart is empty. <button class="btn alt" onclick="go('shop')">Browse products</button></p>`;
+return`<div class="sec"><h2>Cart review</h2>${tag("BST by price, cheapest first")}</div><div class="tablewrap"><table><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Total</th></tr>${T.L.map(l=>`<tr><td>${e(l.p.n)}</td><td>${e(sById(l.p.sid).n)}</td><td>₹${l.p.price}</td><td><button class="chip" onclick="add('${l.p.bc}',-1)">−</button> ${l.q} <button class="chip" onclick="add('${l.p.bc}',1)">+</button></td><td>₹${l.p.price*l.q}</td></tr>`).join("")}</table></div>
+<div class="row" style="margin-top:12px"><input id="dc" placeholder="Discount code" value="${S.disc?S.disc.code:""}"><button class="btn alt" onclick="applyDisc()">Apply code</button>${tag("hash lookup")}</div>
+<p>Subtotal ₹${T.sub}<br>Discount −₹${T.d}<br>Delivery to ${Z[S.zone].n} ₹${T.f}<br><b style="font-size:20px">Total ₹${T.tot}</b></p>
+<button class="btn" onclick="checkout()">${S.user?"Place order":"Log in to place order"}</button>`};
+V.orders=()=>{const mine=S.user?orders.all().map(x=>x[1]).filter(o=>o.ph==S.user):[],card=o=>`<div class="card"><b>${o.id}</b> · ₹${o.total}<br>${o.lines.map(l=>e(l[0])+" ×"+l[1]).join(", ")}<br><span class="${o.st==3?"good":""}">${STEPS[o.st]}</span> ${o.st<3?`<button class="btn alt" onclick="adv('${o.id}')">Advance status</button>`:""}</div>`;
+const f=S.track&&orders.get(S.track.toUpperCase());
+return`<div class="sec"><h2>Track an order</h2>${tag("hash lookup by order ID")}</div><div class="row"><input id="tr" placeholder="e.g. AV-1001" value="${e(S.track)}"><button class="btn" onclick="S.track=$('#tr').value.trim();R()">Track</button></div>${S.track?(f?`<div class="grid">${card(f)}</div>`:'<p class="bad">No order with that ID. Check the ID in your confirmation.</p>'):""}
+<div class="sec"><h2>Active orders</h2>${tag("hash table")}</div><div class="grid">${mine.filter(o=>o.st<3).map(card).join("")||'<p class="mu">'+(S.user?"No active orders.":"Log in to see your orders.")+"</p>"}</div>
+<div class="sec"><h2>Past orders</h2>${tag("hash table")}</div><div class="grid">${mine.filter(o=>o.st==3).map(card).join("")||'<p class="mu">Delivered orders appear here.</p>'}</div>`};
+V.delivery=()=>{const A=dijk(S.from,false),B=dijk(S.from,true),ps=path(A.p,S.from,S.to),pf=path(B.p,S.from,S.to),on=(pp,a,b)=>pp&&pp.some((x,i)=>i&&ek(pp[i-1],x)==ek(a,b));
+const zs=Object.keys(Z),opts=v=>zs.map(k=>`<option value="${k}" ${v==k?"selected":""}>${Z[k].n}</option>`).join("");
+const rows=msort(stores.map(s=>({n:s.n,f:fee(B.d[s.z]),z:s.z})),(a,b)=>(a.f??1e9)-(b.f??1e9));
+return`<div class="sec"><h2>Delivery zones</h2>${tag("Graph")}${tag("Dijkstra")}</div>
+<div class="row"><select onchange="S.from=this.value;R()">${opts(S.from)}</select> to <select onchange="S.to=this.value;R()">${opts(S.to)}</select><span class="mu">Click a road to mark or clear a traffic jam.</span></div>
+<svg viewBox="0 0 580 360" role="img" aria-label="Delivery zone graph">${E.map(([a,b,w])=>{const j=jam.has(ek(a,b)),s=on(ps,a,b),f=on(pf,a,b),X=(Z[a].x+Z[b].x)/2,Y=(Z[a].y+Z[b].y)/2;return`<g style="cursor:pointer" onclick="tj('${a}','${b}')"><line x1="${Z[a].x}" y1="${Z[a].y}" x2="${Z[b].x}" y2="${Z[b].y}" stroke="transparent" stroke-width="16"/><line x1="${Z[a].x}" y1="${Z[a].y}" x2="${Z[b].x}" y2="${Z[b].y}" stroke="${j?"var(--rd)":f?"var(--tl)":s?"var(--yl)":"var(--ln)"}" stroke-width="${f||s?6:3}" ${j?'stroke-dasharray="7 5"':s&&!f?'stroke-dasharray="2 8" stroke-linecap="round"':""}/><text x="${X}" y="${Y-6}" text-anchor="middle">${w} km</text></g>`}).join("")}
+${zs.map(k=>`<g><circle cx="${Z[k].x}" cy="${Z[k].y}" r="11" fill="${k==S.from||k==S.to?"var(--yl)":"var(--sf)"}" stroke="var(--ink)" stroke-width="2.5"/><text x="${Z[k].x}" y="${Z[k].y+28}" text-anchor="middle">${Z[k].n}</text></g>`).join("")}</svg>
+<p><b>Shortest route:</b> ${ps?ps.map(k=>Z[k].n).join(" → ")+` (${A.d[S.to]} km)`:"none"}<br><b>Traffic-free alternative:</b> ${pf?pf.map(k=>Z[k].n).join(" → ")+` (${B.d[S.to]} km, fee ₹${fee(B.d[S.to])})`:"<span class='bad'>every route is jammed</span>"}</p>
+<div class="two"><div><div class="sec"><h3>Connect zones</h3>${tag("graph build")}</div><div class="row"><select id="ca">${opts("V")}</select><select id="cb">${opts("K")}</select><input id="ckm" type="number" min="0.5" step="0.5" value="3" style="width:80px"><button class="btn" onclick="conn()">Connect</button></div>
+<div class="row"><input id="zn" placeholder="New zone name"><select id="zc">${opts("V")}</select><input id="zkm" type="number" min="0.5" step="0.5" value="3" style="width:80px"><button class="btn" onclick="addZone()">Add zone</button></div></div>
+<div><div class="sec"><h3>Delivery fee from ${Z[S.from].n}</h3>${tag("merge sort")}</div><div class="tablewrap"><table>${rows.map(r=>`<tr><td>${e(r.n)}</td><td>${r.f==null?"unreachable":"₹"+r.f}</td></tr>`).join("")}</table></div></div></div>`};
+V.admin=()=>{const bc=S.scan&&stock.get(S.scan);
+return`<div class="sec"><h2>Barcode scanner</h2>${tag("hash lookup")}</div><div class="row"><input id="bc" placeholder="Barcode, e.g. 89001000" value="${e(S.scan||"")}"><button class="btn" onclick="S.scan=$('#bc').value.trim();R()">Scan</button></div>
+${S.scan?(bc?`<div class="card" style="max-width:340px"><h3>${e(bc.n)}</h3><div class="mu">${e(sById(bc.sid).n)}</div>₹${bc.price} · ${bc.qty?`<span class="good">${bc.qty} available</span>`:'<span class="bad">Out of stock</span>'}<br><button class="btn" style="margin-top:8px" ${bc.qty?"":"disabled"} onclick="add('${bc.bc}')">Add to cart</button></div>`:'<p class="bad">No product with that barcode.</p>'):""}
+<div class="sec"><h2>Stock management</h2>${tag("hash by barcode")}</div><div class="tablewrap"><table><tr><th>Barcode</th><th>Product</th><th>Stock</th><th></th></tr>${stock.all().map(([k,p])=>`<tr><td>${k}</td><td>${e(p.n)}</td><td><input type="number" min="0" value="${p.qty}" style="width:80px" id="s${k}"></td><td><button class="btn alt" onclick="setStock('${k}')">Update</button></td></tr>`).join("")}</table></div>
+<div class="two"><div><div class="sec"><h2>Discount codes</h2>${tag("hash")}</div><div class="tablewrap"><table>${discounts.all().map(([k,v])=>`<tr><td>${e(k)}</td><td>${v}% off</td><td><button class="chip" onclick="discounts.del('${k}');R()">Remove</button></td></tr>`).join("")}</table></div><div class="row" style="margin-top:8px"><input id="dn" placeholder="CODE"><input id="dp" type="number" min="1" max="90" value="10" style="width:70px"><button class="btn" onclick="addDisc()">Add code</button></div></div>
+<div><div class="sec"><h2>Customers</h2>${tag("hash by phone")}</div><div class="tablewrap"><table><tr><th>Phone</th><th>Name</th><th>Orders</th></tr>${customers.all().map(([k,c])=>`<tr><td>${k}</td><td>${e(c.name)}</td><td>${c.orders}</td></tr>`).join("")}</table></div></div></div>`};
+V.account=()=>S.user?`<div class="sec"><h2>Signed in</h2></div><p>${e(users.get(S.user).name)} · ${S.user}</p><button class="btn alt" onclick="S.user=null;R()">Log out</button>`:
+`<div class="sec"><h2>Account</h2>${tag("credentials hashed, stored in hash table")}</div><div class="two"><div class="card"><h3>Log in</h3><div class="row"><input id="lp" placeholder="Phone"><input id="lw" type="password" placeholder="Password"><button class="btn" onclick="login()">Log in</button></div><p class="mu">Demo account: 9999900000 / demo123</p></div>
+<div class="card"><h3>Create account</h3><div class="row"><input id="rn" placeholder="Name"><input id="rp" placeholder="Phone"><input id="rw" type="password" placeholder="Password"><button class="btn" onclick="reg()">Sign up</button></div></div></div>`;
+
+/* ---------- actions ---------- */
+function go(v){S.view=v;R()}
+function R(keep){const nav=[["shop","Shop"],["cart","Cart ("+S.cart.all().reduce((a,x)=>a+x[1],0)+")"],["orders","Orders"],["delivery","Delivery"],["admin","Store admin"],["account",S.user?"Account":"Log in"]];
+$("#nav").innerHTML=nav.map(([k,l])=>`<button class="${S.view==k?"on":""}" onclick="go('${k}')">${l}</button>`).join("");
+$("#zone").innerHTML=Object.keys(Z).map(k=>`<option value="${k}" ${S.zone==k?"selected":""}>${Z[k].n}</option>`).join("");
+const pos=keep&&document.activeElement&&document.activeElement.selectionStart;$("#m").innerHTML=V[S.view]();
+if(keep){const q=$("#q");if(q){q.focus();q.setSelectionRange(pos,pos)}}cartBar()}
+function cartBar(){const n=S.cart.all().reduce((a,x)=>a+x[1],0),b=$("#cb");if(!n||S.view=="cart"){b.innerHTML="";return}const T=totals();b.innerHTML=`<button class="cartbar" onclick="go('cart')"><span>${n} item${n>1?"s":""} · ₹${T.sub}</span><b>View cart ›</b></button>`}
+function addRev(id){const t=$("#rt").value.trim();if(!t)return toast("Write something first");const s=sById(id);s.rv.push({u:S.user?users.get(S.user).name:"Guest",r:+$("#rr").value,t});s.r=Math.round(s.rv.reduce((a,r)=>a+r.r,0)/s.rv.length*10)/10;R()}
+function applyDisc(){const c=$("#dc").value.trim().toUpperCase(),p=discounts.get(c);if(p===undefined){S.disc=null;toast("That code isn't valid")}else{S.disc={code:c,pct:p};toast(p+"% discount applied")}R()}
+function checkout(){if(!S.user){S.view="account";return R()}const T=totals();const id="AV-"+(1001+orders.n);
+T.L.forEach(l=>{l.p.qty-=l.q});orders.set(id,{id,ph:S.user,lines:T.L.map(l=>[l.p.n,l.q,l.p.price]),total:T.tot,st:0,t:"now"});
+const c=customers.get(S.user);c.orders++;c.zone=S.zone;S.cart=new HT();S.disc=null;S.track=id;S.view="orders";toast("Order "+id+" placed");R()}
+function adv(id){const o=orders.get(id);if(o.st<3)o.st++;R()}
+function setStock(k){stock.get(k).qty=Math.max(0,+$("#s"+k).value||0);toast("Stock updated")}
+function addDisc(){const c=$("#dn").value.trim().toUpperCase(),p=+$("#dp").value;if(!c||!(p>0&&p<=90))return toast("Enter a code and a percentage from 1 to 90");discounts.set(c,p);R()}
+function tj(a,b){const k=ek(a,b);jam.has(k)?jam.delete(k):jam.add(k);R()}
+function conn(){const a=$("#ca").value,b=$("#cb").value,w=+$("#ckm").value;if(a==b||!(w>0))return toast("Pick two different zones and a distance");const x=E.find(z=>ek(z[0],z[1])==ek(a,b));x?x[2]=w:E.push([a,b,w]);R()}
+function addZone(){const n=$("#zn").value.trim(),w=+$("#zkm").value;if(!n||!(w>0))return toast("Enter a zone name and a distance");const id="Z"+(Object.keys(Z).length),i=Object.keys(Z).length-8;Z[id]={n,x:40+(i*95)%500,y:350};E.push([id,$("#zc").value,w]);R()}
+function login(){const u=users.get($("#lp").value.trim());if(u&&u.pw==pwHash($("#lw").value)){S.user=$("#lp").value.trim();toast("Welcome back, "+u.name);S.view="shop";R()}else toast("Phone or password is wrong")}
+function reg(){const n=$("#rn").value.trim(),p=$("#rp").value.trim(),w=$("#rw").value;if(!n||!/^\d{10}$/.test(p)||w.length<6)return toast("Use a name, a 10-digit phone and a password of 6+ characters");if(users.get(p)!==undefined)return toast("That phone is already registered");users.set(p,{name:n,pw:pwHash(w)});customers.set(p,{name:n,zone:S.zone,orders:0});S.user=p;S.view="shop";toast("Account created");R()}
+R();
+</script></body></html>
